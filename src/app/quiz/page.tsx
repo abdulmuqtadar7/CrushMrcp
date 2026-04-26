@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Header } from "@/components/Header";
 import { QuizToolbar } from "@/components/QuizToolbar";
@@ -16,9 +16,13 @@ import { useAppStore } from "@/lib/store";
 import { QUESTIONS_BY_ID } from "@/data/questions";
 
 export default function QuizPage() {
-  const params = useParams<{ blockId: string }>();
   const router = useRouter();
-  const blockId = params.blockId;
+  const [blockId, setBlockId] = useState<string>("");
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setBlockId(new URLSearchParams(window.location.search).get("id") ?? "");
+    }
+  }, []);
 
   const block = useAppStore((s) => s.blocks[blockId]);
   const recordAnswer = useAppStore((s) => s.recordAnswer);
@@ -50,7 +54,7 @@ export default function QuizPage() {
       setRemaining(rem);
       if (rem <= 0 && !block.finished) {
         finishBlock(block.id);
-        router.push(`/results/${block.id}`);
+        router.push(`/results?id=${block.id}`);
       }
     };
     tick();
@@ -94,7 +98,7 @@ export default function QuizPage() {
   const onFinish = () => {
     if (!block) return;
     finishBlock(block.id);
-    router.push(`/results/${block.id}`);
+    router.push(`/results?id=${block.id}`);
   };
 
   useEffect(() => {

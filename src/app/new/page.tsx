@@ -52,7 +52,7 @@ function NewBlockInner() {
       questionIds: picked,
       durationSec,
     });
-    router.push(`/quiz/${id}`);
+    router.push(`/quiz?id=${id}`);
   };
 
   return (

@@ -82,7 +82,7 @@ export default function Home() {
                 return (
                   <Link
                     key={b.id}
-                    href={b.finished ? `/results/${b.id}` : `/quiz/${b.id}`}
+                    href={b.finished ? `/results?id=${b.id}` : `/quiz?id=${b.id}`}
                     className="rounded-2xl border p-5 hover:shadow-lg transition-all flex flex-col gap-3"
                     style={{
                       borderColor: "var(--border)",

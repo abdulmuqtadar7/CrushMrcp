@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useParams } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, RefreshCw, Plus, CheckCircle2, XCircle, MinusCircle, Flag } from "lucide-react";
@@ -14,12 +13,16 @@ import { QUESTIONS_BY_ID } from "@/data/questions";
 import { blockStats } from "@/lib/utils";
 
 export default function ResultsPage() {
-  const params = useParams<{ blockId: string }>();
-  const blockId = params.blockId;
+  const [blockId, setBlockId] = useState<string>("");
   const block = useAppStore((s) => s.blocks[blockId]);
 
   const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setBlockId(new URLSearchParams(window.location.search).get("id") ?? "");
+    }
+    setHydrated(true);
+  }, []);
 
   const stats = useMemo(
     () => (block ? blockStats(block, QUESTIONS_BY_ID) : null),
@@ -91,7 +94,7 @@ export default function ResultsPage() {
               New block
             </Link>
             <Link
-              href={`/quiz/${block.id}`}
+              href={`/quiz?id=${block.id}`}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border font-medium"
               style={{ borderColor: "var(--border)" }}
             >
